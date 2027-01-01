@@ -1,0 +1,16 @@
+{
+  "synthkit": 1,
+  "synth": "drums",
+  "patchVersion": 1,
+  "name": "Brushes, Close Up",
+  "category": "Jazz",
+  "params": {
+    "kit": 2,
+    "vel.curve": 25,
+    "snare.level": 2,
+    "roll.level": 3,
+    "kick.decay": 55,
+    "crash.level": -2,
+    "human": 40
+  }
+}

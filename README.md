@@ -1,6 +1,7 @@
 # Drums
 
-Recorded drum kits: rock so far, with jazz, Latin and world kits to come. Built on [synthkit](https://github.com/10d6/synthkit). It runs in the
+Recorded drum kits: rock, jazz with sticks, and jazz with brushes, each with a
+full set of Latin percussion. World drums are to come. Built on [synthkit](https://github.com/10d6/synthkit). It runs in the
 browser and as a VST3 / AU plugin.
 
 ## Playing it
@@ -20,10 +21,16 @@ closed and open hi-hat, 51 ride, 49 crash, and Latin percussion from 60. The
 pads on the page name them all. Below those, 21, 22 and 26 are more hi-hat
 strokes, on the notes electronic kits send.
 
+- **Kits:** the *Kit* control (or a preset) picks Rock, Jazz or Brushes.
+- **Brushes** follow General MIDI 2's brush kit: 38 tap, 39 slap, 40 stir.
+- **Held sounds:** the jazz roll (25), the brush stir (40) and flutter (25) last
+  as long as the key is down. How hard you play sets how strong they are.
+- **More strokes**, below the General MIDI keys: 24 buzz (Jazz) or edge
+  (Brushes), 31 stick shot.
 - **Hi-hat pedal:** CC 4 (or the *Hi-hat Pedal* knob) picks how open note 46
-  is, in five recorded openings, and closes one that's ringing.
+  is, in up to five recorded openings, and closes one that's ringing.
 - **Grabbing a cymbal:** poly aftertouch on a crash or ride stops it.
-- Keys are struck, not held: letting go changes nothing.
+- Everything else is struck, not held: letting go changes nothing.
 
 ## The samples
 
@@ -41,7 +48,7 @@ which file it must be. After changing `kits.json` (takes, layers, levels, pans,
 keys) run it with `--accept`. CI builds it once and keeps it.
 
 Every recording is CC0: free for any use, with no credit required. Thanks all
-the same to **Karoryfer Samples** (Big Rusty Drums), **Versilian Studios**
+the same to **Karoryfer Samples** (Big Rusty Drums, Swirly Drums), **Versilian Studios**
 (Virtuosity Drums) and **FreePats with Xavimart** (World Percussion).
 `samples/SOURCES.json` lists each file. The QOA encoder in `third_party/qoa` is
 Dominic Szablewski's, MIT licence.

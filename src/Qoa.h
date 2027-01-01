@@ -27,7 +27,8 @@ inline constexpr QoaSteps kQoaSteps{};
 
 class QoaStream {
  public:
-  void open(const Sample& s) {
+  // From the start, or from one of its frames() places (each stands alone).
+  void open(const Sample& s, uint32_t frame = 0) {
     p_ = s.data;
     end_ = s.data + s.bytes;
     channels_ = s.channels;
@@ -35,6 +36,11 @@ class QoaStream {
     inFrame_ = 0;
     at_ = have_ = 0;
     if (s.bytes >= 8) p_ += 8; else left_ = 0;   // the file header: its facts are in the pack's table
+    const std::size_t skip = static_cast<std::size_t>(frame) * static_cast<std::size_t>(8 + 16 * channels_ + 8 * 256 * channels_);
+    if (frame > 0 && frame < frames(s) && skip < s.bytes) {
+      p_ += skip;
+      left_ -= frame * static_cast<uint32_t>(kFrame);
+    }
   }
 
   // The next frame (a mono one on both sides), -1…1; silence after the end.
@@ -45,6 +51,9 @@ class QoaStream {
     r = static_cast<float>(out_[channels_ - 1][at_]) * (1.f / 32768.f);
     ++at_;
   }
+
+  static uint32_t frames(const Sample& s) { return (s.frames + kFrame - 1) / kFrame; }
+  bool done() const { return at_ >= have_ && left_ == 0; }
 
  private:
   static constexpr int kSlice = 20, kFrame = 256 * kSlice;

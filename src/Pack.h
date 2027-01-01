@@ -2,8 +2,8 @@
 // recordings, grouped into articulations, and which of them each kit plays on
 // each key. Read-only and little-endian; nothing is copied out of it.
 //
-//   header        "DRPK", version 1, articulations, samples, kits, data offset, 0, 0
-//   articulation  name[24], first sample, samples, layers, 0
+//   header        "DRPK", version 2, articulations, samples, kits, data offset, 0, 0
+//   articulation  name[24], first sample, samples, layers, 1 if its samples loop
 //   sample        data offset, bytes, frames, channels (16-bit), layer (16-bit), gain, loudness dB (its layer's)
 //   kit           name[24], hats[8]: hi-hat articulations from open to closed (-1: none),
 //                 then 128 keys: articulation (16-bit, -1: none), group, choke, level dB, tuning st, pan
@@ -18,7 +18,7 @@
 
 namespace drums {
 
-enum Group { Kick, Snare, Side, Tom, Hat, Ride, Crash, Hand, Timbale, Bell, Shaker, Other, kGroups };
+enum Group { Kick, Snare, Side, Tom, Hat, Ride, Crash, Hand, Timbale, Bell, Shaker, Other, Roll, kGroups };
 
 template <typename T>
 T readAs(const unsigned char* p) {
@@ -36,6 +36,7 @@ struct Sample {
 
 struct Articulation {
   int first = 0, count = 0, layers = 0;
+  bool loops = false;               // a roll or a stir: plays round and round while its key is held
   std::vector<int> layerStart;      // layers + 1 entries: the samples of each layer
   std::vector<float> loudness;      // per layer, dB, rising
 };
@@ -71,7 +72,7 @@ struct Library {
   static constexpr std::size_t kHead = 32, kArt = 40, kSample = 24, kKit = 24 + 32 + 128 * 16;
 
   bool parse(sk::Pack p) {
-    if (p.size < kHead || std::memcmp(p.data, "DRPK", 4) != 0 || readAs<uint32_t>(p.data + 4) != 1) return false;
+    if (p.size < kHead || std::memcmp(p.data, "DRPK", 4) != 0 || readAs<uint32_t>(p.data + 4) != 2) return false;
     const std::size_t nArts = readAs<uint32_t>(p.data + 8), nSamples = readAs<uint32_t>(p.data + 12), nKits = readAs<uint32_t>(p.data + 16),
                       data = readAs<uint32_t>(p.data + 20);
     if (nArts > 4096 || nSamples > 65536 || nKits > 64 || nKits == 0) return false;
@@ -101,6 +102,7 @@ struct Library {
       x.first = static_cast<int>(first);
       x.count = static_cast<int>(count);
       x.layers = static_cast<int>(layers);
+      x.loops = readAs<uint32_t>(a + 36) != 0;
       int layer = -1;
       for (int j = x.first; j < x.first + x.count; ++j) {
         const Sample& y = samples[static_cast<std::size_t>(j)];

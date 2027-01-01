@@ -1,0 +1,10 @@
+{
+  "synthkit": 1,
+  "synth": "drums",
+  "patchVersion": 1,
+  "name": "Brushes",
+  "category": "Jazz",
+  "params": {
+    "kit": 2
+  }
+}

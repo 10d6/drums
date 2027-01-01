@@ -4,6 +4,18 @@
  },
  "sections": [
   {
+   "title": "Kit",
+   "reset": false,
+   "controls": [
+    {
+     "param": "kit",
+     "label": "Kit",
+     "type": "segmented",
+     "info": "Which drums the keys and pads play. The percussion is the same in each."
+    }
+   ]
+  },
+  {
    "title": "Pads",
    "wide": true,
    "reset": false,
@@ -117,6 +129,23 @@
         {
          "param": "tom.decay",
          "label": "Decay"
+        }
+       ]
+      },
+      {
+       "title": "Rolls & stirs",
+       "controls": [
+        {
+         "param": "roll.level",
+         "label": "Level"
+        },
+        {
+         "param": "roll.pan",
+         "label": "Pan"
+        },
+        {
+         "param": "roll.tune",
+         "label": "Tune"
         }
        ]
       }

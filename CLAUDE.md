@@ -36,12 +36,14 @@ from CI at milestones.
 8. **Samples are CC0 only.** `tools/pack/build.py` refuses any other licence.
    Every source is pinned to a commit; `samples/SOURCES.json` lists each file.
 9. **Groups** (`src/Pack.h`, `samples/kits.json`) are parameter IDs: add to the
-   end, never rename or reorder.
+   end, never rename or reorder. So are kits: the `kit` choices in `src/Synth.cpp`,
+   `KITS` in `ui/custom.js` and `kits.json` share one order.
 
 The design, sample research and build order are in the owner's plan doc ("Drum
-synth on synthkit: implementation plan"). Done: the pack, the rock kit. Next:
-jazz (sticks, brushes), Latin and world kits, then effects, grooves and multis.
-The whole pack should stay near 50 MB (rock and percussion: 29).
+synth on synthkit: implementation plan"). Done: the pack, rock, jazz with
+sticks and with brushes. Next: world (and more Latin) kits, then effects,
+grooves and multis. The pack is 51 MB; the owner's target was about 50, so what
+comes next should be small.
 
 ## Fresh workspace
 
