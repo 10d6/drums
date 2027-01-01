@@ -1,0 +1,15 @@
+{
+  "synthkit": 1,
+  "synth": "drums",
+  "patchVersion": 1,
+  "name": "Low and Loose",
+  "category": "Jazz",
+  "params": {
+    "kit": 1,
+    "kick.tune": -2,
+    "snare.tune": -1.5,
+    "tom.tune": -2,
+    "vel.curve": -20,
+    "ride.level": 1
+  }
+}

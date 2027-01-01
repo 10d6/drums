@@ -51,8 +51,32 @@ int main() {
   if (lib.kits.empty()) return 1;
 
   bool all = true;
-  for (int n = 35; n <= 81; ++n) all = all && lib.kits[0].keys[n].art >= 0;
-  check(all, "every General MIDI drum key, 35 to 81, has a sound");
+  for (const auto& kit : lib.kits)
+    for (int n = 35; n <= 81; ++n) all = all && kit.keys[n].art >= 0;
+  check(all && lib.kits.size() == 3, "every General MIDI drum key, 35 to 81, has a sound in every kit");
+
+  // A loop's places to start from: each plays what playing up to there would.
+  bool places = true;
+  int loops = 0;
+  for (const auto& art : lib.arts) {
+    if (!art.loops) continue;
+    ++loops;
+    const drums::Sample& s = lib.samples[static_cast<std::size_t>(art.first)];
+    for (uint32_t f = 1; f < drums::QoaStream::frames(s); f += 7) {
+      drums::QoaStream from, through;
+      from.open(s, f);
+      through.open(s);
+      float l, r, l2, r2;
+      for (uint32_t i = 0; i < f * 5120; ++i) through.next(l, r);
+      for (int i = 0; i < 6000; ++i) {
+        from.next(l, r);
+        through.next(l2, r2);
+        places = places && l == l2 && r == r2;
+      }
+      places = places && from.done() == through.done();
+    }
+  }
+  check(places && loops == 3, "rolls and stirs can start from any of their places");
 
   bool same = true;
   for (const auto& s : lib.samples) {

@@ -69,20 +69,26 @@ def spread(items, n):
 
 def choose(name, art, files):
     """[(layer, {mic: file})] for an articulation, softest layer first."""
-    match = re.compile(art.get("match", DEFAULT_MATCH))
     mics = art.get("mics", {"": 1})
     found = {}
     for mic in mics:
+        match = re.compile(art.get("match", DEFAULT_MATCH).replace("{mic}", mic))
         folder = art["dir"].replace("{mic}", mic) + "/"
         for f in files:
             m = match.search(f[len(folder):]) if f.startswith(folder) else None
             if m:
                 g = m.groupdict()
-                found.setdefault(int(g.get("v") or 0), {}).setdefault(int(g["r"]), {})[mic] = f
+                found.setdefault(int(g.get("v") or 0), {}).setdefault(int(g.get("r") or 0), {})[mic] = f
     hits = {v: [rr[r] for r in sorted(rr) if len(rr[r]) == len(mics)] for v, rr in found.items()}
     hits = {v: h for v, h in hits.items() if h}
     if not hits:
         sys.exit("%s: no recordings match" % name)
+    if art.get("bands"):
+        # One take at each of many strengths: neighbours become each other's takes.
+        every = [h for v in sorted(hits) for h in hits[v]]
+        n = art["layers"]
+        bands = [every[i * len(every) // n:(i + 1) * len(every) // n] for i in range(n)]
+        return [(layer, h) for layer, band in enumerate(bands) for h in spread(band, art["rr"])]
     out = []
     for layer, v in enumerate(spread(sorted(hits), art["layers"])):
         out += [(layer, h) for h in hits[v][:art["rr"]]]
@@ -135,6 +141,10 @@ def render(art, folder, hit):
             n = min(len(mix), len(x))
             mix = mix[:n] + x[:n]
     mix >>= 10
+    if art.get("swap"):
+        mix = mix[:, ::-1]                                         # recorded from the audience's side; every kit is the drummer's
+    if "loop" in art:
+        return loop(mix, int(art["loop"] * RATE), hit)
     level = np.abs(mix).max(1)
     peak = int(level.max())
     if peak == 0:
@@ -155,6 +165,21 @@ def render(art, folder, hit):
     fade[n - f:] = ramp * ramp
     pcm = np.rint(y * fade[:, None] * (31000.0 / peak)).astype("<i2")
     return pcm, peak / (1 << 23), loud
+
+
+def loop(mix, n, hit):
+    """A steady sound (a roll, a stir) that repeats without a seam: what follows its end is faded under its start."""
+    skip, x = RATE * 4 // 5, RATE // 4
+    y = mix[skip:skip + n + x].astype(np.float64)
+    if len(y) < n + x:
+        sys.exit("too short to loop: %s" % hit)
+    up = np.arange(x) / x
+    y[:x] = y[:x] * np.sqrt(up)[:, None] + y[n:] * np.sqrt(1 - up)[:, None]
+    y = y[:n]
+    peak = float(np.abs(y).max())
+    whole = mix[skip:skip + n]
+    loud = 10 * math.log10(int((whole ** 2).sum()) / whole.size / (1 << 46) + 1e-20)
+    return np.rint(y * (31000.0 / peak)).astype("<i2"), peak / (1 << 23), loud
 
 
 def main():
@@ -204,7 +229,8 @@ def main():
         loud = [sum(r["loud"] for r in rs if r["layer"] == i) / sum(r["layer"] == i for r in rs) for i in range(layers)]
         for i in range(layers - 2, -1, -1):
             loud[i] = min(loud[i], loud[i + 1] - 3)                # playing harder is always heard
-        art_rows.append(struct.pack("<24sIIII", n.encode(), len(sample_rows), len(rs), layers, 0))
+            loud[i] = max(loud[i], loud[i + 1] - arts[n].get("step", 99))
+        art_rows.append(struct.pack("<24sIIII", n.encode(), len(sample_rows), len(rs), layers, 1 if "loop" in arts[n] else 0))
         for r in rs:
             # Hits of one layer are kept within 0.75 dB of its level.
             off = max(-0.75, min(0.75, r["loud"] - loud[r["layer"]])) - (r["loud"] - loud[r["layer"]])
@@ -231,7 +257,7 @@ def main():
                                CHOKES.index(o.get("choke", "")) | (128 if o.get("foot") else 0), o.get("gain", 0), o.get("tune", 0), o.get("pan", 0))
         kit_rows.append(row)
     tables = b"".join(art_rows + sample_rows + kit_rows)
-    head = struct.pack("<4sIIIIIII", b"DRPK", 1, len(art_rows), len(sample_rows), len(kit_rows), 32 + len(tables), 0, 0)
+    head = struct.pack("<4sIIIIIII", b"DRPK", 2, len(art_rows), len(sample_rows), len(kit_rows), 32 + len(tables), 0, 0)
     assert (32 + len(tables)) % 8 == 0
     pack = head + tables + bytes(data)
     digest = hashlib.sha256(pack).hexdigest()

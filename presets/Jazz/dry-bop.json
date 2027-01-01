@@ -1,0 +1,18 @@
+{
+  "synthkit": 1,
+  "synth": "drums",
+  "patchVersion": 1,
+  "name": "Dry Bop",
+  "category": "Jazz",
+  "params": {
+    "kit": 1,
+    "kick.decay": 55,
+    "snare.decay": 55,
+    "tom.decay": 60,
+    "ride.decay": 72,
+    "crash.decay": 70,
+    "kick.tune": 1.5,
+    "snare.tune": 1,
+    "tom.tune": 1.5
+  }
+}

@@ -1,7 +1,8 @@
 // Drums: recorded kits, one key per sound (synthkit/API.md; the pack's format
 // is in Pack.h). A hit picks a recording by velocity, plays it to its end
 // whatever the key does, and is only cut short by a sound it shares a choke
-// with (the hi-hat's), a hand on the cymbal (poly pressure) or a full kit.
+// with (the hi-hat's), a hand on the cymbal (poly pressure) or a full kit. Rolls
+// and brush stirs are the exception: they go round while the key is held.
 #include <synthkit/synth.h>
 
 #include <array>
@@ -19,7 +20,8 @@ namespace {
 struct GroupInfo { const char* id; const char* name; };
 constexpr GroupInfo kGroupInfo[kGroups] = {
     {"kick", "Kick"}, {"snare", "Snare"}, {"side", "Side-stick"}, {"tom", "Toms"}, {"hat", "Hi-hat"}, {"ride", "Ride"},
-    {"crash", "Crashes"}, {"hand", "Congas & bongos"}, {"timbale", "Timbales"}, {"bell", "Bells & blocks"}, {"shaker", "Shakers"}, {"other", "Other"}};
+    {"crash", "Crashes"}, {"hand", "Congas & bongos"}, {"timbale", "Timbales"}, {"bell", "Bells & blocks"}, {"shaker", "Shakers"}, {"other", "Other"}, {"roll", "Rolls & stirs"}};
+constexpr float kRollIn = 0.02f, kRollOut = 0.18f;   // seconds: a held sound's start, and its fall when let go
 
 constexpr float kFootClosed = 0.9f;   // the hi-hat pedal: an open hat ends past here
 
@@ -32,11 +34,13 @@ struct DrumVoice : Voice {
   void prepare(const PrepareInfo& info) override { sampleRate = info.sampleRate; }
   void start(const NoteOn& n, const StartInfo&) override;
   void render(VoiceContext& ctx, Buffer& out) override;
-  bool active() const override { return sample && pos < sample->frames && level > 1e-5f; }
+  void release() override { letGo = true; }
+  bool active() const override { return sample && (loops || pos < sample->frames) && level > 1e-5f; }
 
   void pull() {
     for (int c = 0; c < 2; ++c)
       for (int i = 0; i < 3; ++i) tap[c][i] = tap[c][i + 1];
+    if (loops && stream.done()) stream.open(*sample);   // its end runs on into its start
     stream.next(tap[0][3], tap[1][3]);
   }
   // A curve through the four frames around the position; exactly the recording when it falls on one.
@@ -54,7 +58,8 @@ struct DrumVoice : Voice {
   double frac = 0;
   uint32_t pos = 0;
   int group = Other, note = 0;
-  bool openHat = false;
+  bool openHat = false, loops = false, letGo = false;
+  float rise = 1;             // a held sound fading in
   float gain = 0, tune = 0, pan = 0;
   float level = 1;            // the decay control's and a choke's fade
   uint32_t grabs = 0;         // how often this cymbal had been grabbed when it was struck
@@ -63,14 +68,18 @@ struct DrumVoice : Voice {
 struct Drums : Synth {
   struct GroupParams { Param level, pan, tune, decay; };
   std::array<GroupParams, kGroups> group;
-  Param velCurve, human, foot;
+  Param kitParam, velCurve, human, foot;
   Library lib;
   std::vector<int> last;                  // per articulation: the sample played last
   std::array<uint32_t, 128> grabs{};      // per key: poly pressure went down hard
   std::array<bool, 128> grabbed{};
+  std::array<int, 256> chokes{};          // per voice: what it was struck with, whatever the kit is now
+  int kit = 0;
   float curve = 1, humanise = 0, footDown = 0;   // as the notes of this block start
 
   void defineParams(ParamBuilder& b) override {
+    // In the pack's order (samples/kits.json). New kits go at the end.
+    kitParam = b.add("kit").name("Kit").choices({"Rock", "Jazz", "Brushes"}).def(0).group("Kit");
     velCurve = b.add("vel.curve").name("Velocity Curve").range(-100, 100).def(0).unit("%").group("Feel");
     human = b.add("human").name("Humanise").range(0, 100).def(30).unit("%").group("Feel");
     foot = b.add("hat.foot").name("Hi-hat Pedal").range(0, 100).def(0).unit("%").smoothing(0).group("Feel").cc(4);
@@ -89,17 +98,20 @@ struct Drums : Synth {
     last.assign(lib.arts.size(), -1);
     grabs.fill(0);
     grabbed.fill(false);
+    chokes.fill(0);
+    kit = 0;
   }
 
   std::unique_ptr<Voice> makeVoice() override { return std::make_unique<DrumVoice>(*this); }
 
   const Key* keyFor(int note) const {
     if (lib.kits.empty() || note < 0 || note > 127) return nullptr;
-    const Key& k = lib.kits[0].keys[note];
+    const Key& k = lib.kits[static_cast<std::size_t>(kit)].keys[note];
     return k.art >= 0 ? &k : nullptr;
   }
 
   void processEvents(EventContext& ctx) override {
+    kit = std::clamp(ctx.choice(kitParam), 0, std::max(0, static_cast<int>(lib.kits.size()) - 1));
     curve = std::exp2(-ctx.get(velCurve) / 50.f);
     humanise = ctx.get(human) / 100.f;
     footDown = ctx.get(foot) / 100.f;
@@ -123,13 +135,14 @@ struct Drums : Synth {
     for (int i = 0; i < pool.size(); ++i) {
       const State s = pool.state(i);
       if (s != State::Held && s != State::Released) continue;
-      const Key* other = keyFor(pool.note(i));
-      if (key && other && key->choke && key->choke == other->choke) pool.fadeOut(i);
+      if (key && key->choke && key->choke == chokes[static_cast<std::size_t>(i) % chokes.size()]) pool.fadeOut(i);
       else if (quietest < 0 || pool.level(i) < pool.level(quietest)) quietest = i;
     }
     if (pool.activeCount() >= pool.limit() && quietest >= 0) pool.fadeOut(quietest);
-    const int free = pool.findFree();
-    return free >= 0 ? free : pool.defaultAllocate(n);
+    int v = pool.findFree();
+    if (v < 0) v = pool.defaultAllocate(n);
+    if (v >= 0) chokes[static_cast<std::size_t>(v) % chokes.size()] = key ? key->choke : 0;
+    return v;
   }
 };
 
@@ -139,7 +152,7 @@ void DrumVoice::start(const NoteOn& n, const StartInfo&) {
   const Key* key = synth.keyFor(note);
   if (!key) return;
   int artIndex = key->art;
-  const auto& hats = synth.lib.kits[0].hats;
+  const auto& hats = synth.lib.kits[static_cast<std::size_t>(synth.kit)].hats;
   if (key->foot && !hats.empty()) {
     // Each opening has its share of the pedal's travel; a key that starts part open closes from there.
     int from = 0;
@@ -183,9 +196,13 @@ void DrumVoice::start(const NoteOn& n, const StartInfo&) {
   pan = key->pan;
   grabs = synth.grabs[static_cast<std::size_t>(note)];
   level = 1;
+  loops = art.loops;
+  letGo = false;
+  rise = loops ? 0.f : 1.f;
   frac = 0;
   pos = 0;
-  stream.open(*sample);
+  // A held sound starts somewhere new each time.
+  stream.open(*sample, loops ? static_cast<uint32_t>(rng().integer(0, static_cast<int>(QoaStream::frames(*sample)) - 1)) : 0);
   for (auto& c : tap) for (float& t : c) t = 0;
   for (int i = 0; i < 3; ++i) pull();   // the first frame is now tap 1
 }
@@ -198,10 +215,13 @@ void DrumVoice::render(VoiceContext& ctx, Buffer& out) {
   // How long a fade takes to fall 60 dB, if there is one.
   float seconds = 0;
   const float decay = ctx.get(p.decay);
-  if (decay < 99.9f) seconds = 0.05f * std::pow(160.f, decay / 100.f);   // 50 ms … 8 s
+  if (loops) seconds = letGo ? kRollOut : 0;
+  else if (decay < 99.9f) seconds = 0.05f * std::pow(160.f, decay / 100.f);   // 50 ms … 8 s
   const bool cymbal = group == Ride || group == Crash;
   if ((openHat && ctx.get(synth.foot) >= kFootClosed * 100) || (cymbal && synth.grabs[static_cast<std::size_t>(note)] != grabs)) seconds = seconds > 0 ? std::min(seconds, 0.15f) : 0.15f;
   const float fade = seconds > 0 ? static_cast<float>(std::pow(0.001, 1.0 / (seconds * sampleRate))) : 1.f;
+
+  const float riseBy = static_cast<float>(1.0 / (kRollIn * sampleRate));
 
   const Ramp db = ctx.ramp(p.level), balance = ctx.ramp(p.pan);
   auto sides = [&](float d, float b, float& l, float& r) {
@@ -213,11 +233,12 @@ void DrumVoice::render(VoiceContext& ctx, Buffer& out) {
   Ramp left{0, 0, out.frames}, right{0, 0, out.frames};
   sides(db.from, balance.from, left.from, right.from);
   sides(db.to, balance.to, left.to, right.to);
-  for (int i = 0; i < out.frames && pos < sample->frames; ++i) {
-    const float f = static_cast<float>(frac);
-    out.add(i, read(0, f) * left.at(i) * level, read(1, f) * right.at(i) * level);
+  for (int i = 0; i < out.frames && (loops || pos < sample->frames); ++i) {
+    const float f = static_cast<float>(frac), g = level * rise;
+    out.add(i, read(0, f) * left.at(i) * g, read(1, f) * right.at(i) * g);
+    rise = std::min(1.f, rise + riseBy);
     level *= fade;
-    for (frac += step; frac >= 1; frac -= 1) { pull(); ++pos; }
+    for (frac += step; frac >= 1; frac -= 1) { pull(); if (!loops) ++pos; }
   }
 }
 
