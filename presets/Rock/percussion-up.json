@@ -1,0 +1,15 @@
+{
+  "synthkit": 1,
+  "synth": "drums",
+  "patchVersion": 1,
+  "name": "Rock with Percussion",
+  "category": "Rock",
+  "params": {
+    "hand.level": 4,
+    "timbale.level": 2,
+    "bell.level": 2,
+    "shaker.level": 4,
+    "kick.level": -1.5,
+    "crash.level": -2
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "synthkit": 1,
+  "synth": "drums",
+  "patchVersion": 1,
+  "name": "Heavy and Low",
+  "category": "Rock",
+  "params": {
+    "kick.tune": -2,
+    "kick.level": 1,
+    "snare.tune": -2,
+    "snare.level": 1,
+    "tom.tune": -3,
+    "crash.tune": -1.5,
+    "vel.curve": 25
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "sources": {
+    "rusty": {
+      "title": "Big Rusty Drums", "by": "Karoryfer Samples", "licence": "CC0-1.0", "licenceFile": "LICENSE",
+      "repo": "https://github.com/sfzinstruments/karoryfer.big-rusty-drums", "commit": "f07ce00"
+    },
+    "virtuosity": {
+      "title": "Virtuosity Drums", "by": "Versilian Studios and Karoryfer Samples", "licence": "CC0-1.0", "licenceFile": "LICENSE",
+      "repo": "https://github.com/sfzinstruments/virtuosity_drums", "commit": "9f04cf9"
+    },
+    "freepats": {
+      "title": "FreePats World Percussion", "by": "FreePats and Xavimart", "licence": "CC0-1.0", "licenceFile": "LICENSE.txt",
+      "repo": "https://github.com/freepats/world-percussion", "commit": "e54eb29"
+    }
+  },
+  "groups": ["kick", "snare", "side", "tom", "hat", "ride", "crash", "hand", "timbale", "bell", "shaker", "other"],
+  "articulations": {
+    "rk.kick":      { "from": "rusty", "dir": "Samples/kick_24/kick/{mic}", "mics": {"kick": 1, "oh": 0.8, "sn": 0.25}, "layers": 6, "rr": 4, "peak": -4 },
+    "rk.kick.open": { "from": "rusty", "dir": "Samples/kick_24_nodamp/kick/{mic}", "mics": {"kick": 1, "oh": 0.8, "sn": 0.25}, "layers": 4, "rr": 2, "peak": -4 },
+    "rk.snare":     { "from": "rusty", "dir": "Samples/snare_14/center/{mic}", "mics": {"top": 1, "btm": 0.5, "oh": 0.8}, "layers": 8, "rr": 3, "peak": -4 },
+    "rk.snare.rim": { "from": "rusty", "dir": "Samples/snare_14/rimshot/{mic}", "mics": {"top": 1, "btm": 0.5, "oh": 0.8}, "layers": 4, "rr": 3, "peak": -3 },
+    "rk.side":      { "from": "rusty", "dir": "Samples/snare_14/sidestick/{mic}", "mics": {"top": 1, "btm": 0.3, "oh": 0.8}, "layers": 4, "rr": 3, "peak": -8 },
+    "rk.tom14":     { "from": "rusty", "dir": "Samples/tom_14/center/{mic}", "mics": {"cl": 1, "oh": 0.8, "sn": 0.15}, "layers": 5, "rr": 2, "peak": -5 },
+    "rk.tom15":     { "from": "rusty", "dir": "Samples/tom_15/center/{mic}", "mics": {"cl": 1, "oh": 0.8, "sn": 0.15}, "layers": 5, "rr": 2, "peak": -5 },
+    "rk.tom18":     { "from": "rusty", "dir": "Samples/tom_18/center/{mic}", "mics": {"cl": 1, "oh": 0.8, "sn": 0.15}, "layers": 5, "rr": 2, "peak": -5 },
+    "rk.tom22":     { "from": "rusty", "dir": "Samples/tom_22/center/{mic}", "mics": {"cl": 1, "oh": 0.8, "sn": 0.15}, "layers": 5, "rr": 2, "peak": -5 },
+    "rk.hat.tight": { "from": "rusty", "dir": "Samples/hihat_14/tc/{mic}", "mics": {"cl": 0.6, "oh": 1}, "layers": 6, "rr": 4, "peak": -10 },
+    "rk.hat.loose": { "from": "rusty", "dir": "Samples/hihat_14/lc/{mic}", "mics": {"cl": 0.6, "oh": 1}, "layers": 5, "rr": 3, "peak": -9 },
+    "rk.hat.quarter": { "from": "rusty", "dir": "Samples/hihat_14/qo/{mic}", "mics": {"cl": 0.6, "oh": 1}, "layers": 3, "rr": 3, "peak": -8 },
+    "rk.hat.half":  { "from": "rusty", "dir": "Samples/hihat_14/ho/{mic}", "mics": {"cl": 0.6, "oh": 1}, "layers": 3, "rr": 3, "peak": -7 },
+    "rk.hat.open":  { "from": "rusty", "dir": "Samples/hihat_14/open/{mic}", "mics": {"cl": 0.6, "oh": 1}, "layers": 4, "rr": 3, "peak": -7, "tail": 4 },
+    "rk.hat.foot":  { "from": "rusty", "dir": "Samples/hihat_14/chik/{mic}", "mics": {"cl": 0.6, "oh": 1}, "layers": 4, "rr": 3, "peak": -14 },
+    "rk.hat.splash": { "from": "rusty", "dir": "Samples/hihat_14/footspl/{mic}", "mics": {"cl": 0.6, "oh": 1}, "layers": 3, "rr": 2, "peak": -11, "tail": 3 },
+    "rk.ride":      { "from": "rusty", "dir": "Samples/ride_22/rd/{mic}", "mics": {"cl": 0.5, "oh": 1}, "layers": 4, "rr": 3, "peak": -8 },
+    "rk.ride.bell": { "from": "rusty", "dir": "Samples/ride_22/bl/{mic}", "mics": {"cl": 0.5, "oh": 1}, "layers": 3, "rr": 2, "peak": -8 },
+    "rk.ride.edge": { "from": "rusty", "dir": "Samples/ride_22/ed/{mic}", "mics": {"cl": 0.5, "oh": 1}, "layers": 3, "rr": 2, "peak": -12 },
+    "rk.crash":     { "from": "rusty", "dir": "Samples/crash_17/cr/{mic}", "mics": {"cl": 0.4, "oh": 1}, "layers": 4, "rr": 2, "peak": -7 },
+    "rk.crash2":    { "from": "rusty", "dir": "Samples/crash_sizzle_17/cr/{mic}", "mics": {"cl": 0.4, "oh": 1}, "layers": 3, "rr": 2, "peak": -13 },
+    "rk.china":     { "from": "rusty", "dir": "Samples/china_18/cn/{mic}", "mics": {"cl": 0.4, "oh": 1}, "layers": 3, "rr": 2, "peak": -13 },
+    "rk.stack":     { "from": "rusty", "dir": "Samples/stack_3_layer/ed/{mic}", "mics": {"cl": 0.4, "oh": 1}, "layers": 4, "rr": 2, "peak": -13 },
+
+    "bongo.hi":     { "from": "virtuosity", "dir": "Samples/perc/oh/bongoh", "layers": 3, "rr": 4, "peak": -8 },
+    "bongo.lo":     { "from": "virtuosity", "dir": "Samples/perc/oh/bongol", "layers": 3, "rr": 4, "peak": -8 },
+    "conga.mute":   { "from": "virtuosity", "dir": "Samples/perc/oh/conga", "match": "HitHM1_(?P<v>\\d+)_\\d+_rr(?P<r>\\d+)", "layers": 2, "rr": 4, "peak": -8 },
+    "conga.open":   { "from": "virtuosity", "dir": "Samples/perc/oh/conga", "match": "HitN_(?P<v>\\d+)_\\d+_rr(?P<r>\\d+)", "layers": 3, "rr": 4, "peak": -7 },
+    "tumba.open":   { "from": "virtuosity", "dir": "Samples/perc/oh/tumba", "match": "HitN_(?P<v>\\d+)_\\d+_rr(?P<r>\\d+)", "layers": 4, "rr": 4, "peak": -7 },
+    "timbale.hi":   { "from": "virtuosity", "dir": "Samples/perc/oh/timbales", "match": "timb13_vl(?P<v>\\d+)_rr(?P<r>\\d+)", "layers": 5, "rr": 3, "peak": -7 },
+    "timbale.lo":   { "from": "virtuosity", "dir": "Samples/perc/oh/timbales", "match": "timb14_vl(?P<v>\\d+)_rr(?P<r>\\d+)", "layers": 4, "rr": 3, "peak": -7 },
+    "cowbell":      { "from": "virtuosity", "dir": "Samples/perc/oh/cowbell", "layers": 3, "rr": 3, "peak": -10 },
+    "agogo.hi":     { "from": "virtuosity", "dir": "Samples/perc/oh/agogo", "match": "High_v(?P<v>\\d+)_rr(?P<r>\\d+)", "layers": 3, "rr": 3, "peak": -11 },
+    "agogo.lo":     { "from": "virtuosity", "dir": "Samples/perc/oh/agogo", "match": "Low_v(?P<v>\\d+)_rr(?P<r>\\d+)", "layers": 2, "rr": 3, "peak": -11 },
+    "claves":       { "from": "virtuosity", "dir": "Samples/perc/oh/claves", "layers": 3, "rr": 3, "peak": -10 },
+    "woodblock.hi": { "from": "virtuosity", "dir": "Samples/perc/oh/woodblock", "match": "_hi_vl(?P<v>\\d+)_rr(?P<r>\\d+)", "layers": 4, "rr": 2, "peak": -10 },
+    "woodblock.lo": { "from": "virtuosity", "dir": "Samples/perc/oh/woodblock", "match": "_lo_vl(?P<v>\\d+)_rr(?P<r>\\d+)", "layers": 4, "rr": 2, "peak": -10 },
+    "cabasa":       { "from": "virtuosity", "dir": "Samples/perc/oh/cabasa", "layers": 2, "rr": 4, "peak": -15, "slow": true },
+    "tambourine":   { "from": "virtuosity", "dir": "Samples/perc/oh/tambourine", "layers": 1, "rr": 6, "peak": -12, "slow": true },
+    "vibraslap":    { "from": "virtuosity", "dir": "Samples/perc/oh/vibraslap", "match": "Hit_(?P<v>\\d+)_\\d+_rr(?P<r>\\d+)", "layers": 2, "rr": 2, "peak": -12 },
+    "guiro.short":  { "from": "virtuosity", "dir": "Samples/perc/oh/guiro", "match": "Fast_rr(?P<r>\\d+)", "layers": 1, "rr": 4, "peak": -13, "slow": true },
+    "guiro.long":   { "from": "virtuosity", "dir": "Samples/perc/oh/guiro", "match": "Med_rr(?P<r>\\d+)", "layers": 1, "rr": 4, "peak": -13, "slow": true },
+    "whistle.short": { "from": "virtuosity", "dir": "Samples/perc/oh/whistle", "match": "Short-(?P<r>\\d+)", "layers": 1, "rr": 4, "peak": -14 },
+    "whistle.long": { "from": "virtuosity", "dir": "Samples/perc/oh/whistle", "match": "Long-(?P<r>\\d+)", "layers": 1, "rr": 2, "peak": -14 },
+    "cuica.mute":   { "from": "virtuosity", "dir": "Samples/perc/oh/cuica", "match": "p7_Main_vl1_rr(?P<r>\\d+)", "layers": 1, "rr": 5, "peak": -13 },
+    "cuica.open":   { "from": "virtuosity", "dir": "Samples/perc/oh/cuica", "match": "p2_Main_vl1_rr(?P<r>\\d+)", "layers": 1, "rr": 5, "peak": -13 },
+    "triangle.mute": { "from": "virtuosity", "dir": "Samples/perc/oh/triangle", "match": "HitM_v(?P<v>\\d+)_rr(?P<r>\\d+)", "layers": 1, "rr": 4, "peak": -16 },
+    "triangle.open": { "from": "virtuosity", "dir": "Samples/perc/oh/triangle", "match": "Hit_v(?P<v>\\d+)_rr(?P<r>\\d+)", "layers": 2, "rr": 2, "peak": -16, "tail": 3 },
+    "clap":         { "from": "freepats", "dir": "samples/HandClap", "match": "01_(?P<r>\\d+)", "layers": 1, "rr": 7, "peak": -9 },
+    "maracas":      { "from": "freepats", "dir": "samples/Maracas", "match": "01_(?P<r>\\d+)", "layers": 1, "rr": 6, "peak": -15, "slow": true }
+  },
+  "percussion": {
+    "39": ["clap", "other"], "54": ["tambourine", "shaker"], "56": ["cowbell", "bell"], "58": ["vibraslap", "other"],
+    "60": ["bongo.hi", "hand", {"pan": -0.3}], "61": ["bongo.lo", "hand", {"pan": -0.2}],
+    "62": ["conga.mute", "hand", {"pan": 0.15}], "63": ["conga.open", "hand", {"pan": 0.15}], "64": ["tumba.open", "hand", {"pan": 0.35}],
+    "65": ["timbale.hi", "timbale", {"pan": -0.15}], "66": ["timbale.lo", "timbale", {"pan": 0.15}],
+    "67": ["agogo.hi", "bell", {"pan": 0.3}], "68": ["agogo.lo", "bell", {"pan": 0.3}],
+    "69": ["cabasa", "shaker", {"pan": -0.35}], "70": ["maracas", "shaker", {"pan": 0.35}],
+    "71": ["whistle.short", "other", {"choke": "whistle"}], "72": ["whistle.long", "other", {"choke": "whistle"}],
+    "73": ["guiro.short", "other", {"choke": "guiro", "pan": -0.25}], "74": ["guiro.long", "other", {"choke": "guiro", "pan": -0.25}],
+    "75": ["claves", "bell", {"pan": 0.2}], "76": ["woodblock.hi", "bell", {"pan": -0.2}], "77": ["woodblock.lo", "bell", {"pan": -0.2}],
+    "78": ["cuica.mute", "other", {"choke": "cuica"}], "79": ["cuica.open", "other", {"choke": "cuica"}],
+    "80": ["triangle.mute", "bell", {"choke": "triangle", "pan": 0.4}], "81": ["triangle.open", "bell", {"choke": "triangle", "pan": 0.4}]
+  },
+  "kits": [
+    {
+      "name": "Rock",
+      "hats": ["rk.hat.open", "rk.hat.half", "rk.hat.quarter", "rk.hat.loose", "rk.hat.tight"],
+      "keys": {
+        "22": ["rk.hat.loose", "hat", {"choke": "hat", "pan": -0.25}], "26": ["rk.hat.half", "hat", {"choke": "hat", "foot": true, "pan": -0.25}],
+        "21": ["rk.hat.splash", "hat", {"choke": "hat", "pan": -0.25}],
+        "35": ["rk.kick.open", "kick"], "36": ["rk.kick", "kick"],
+        "37": ["rk.side", "side"], "38": ["rk.snare", "snare"], "40": ["rk.snare.rim", "snare"],
+        "41": ["rk.tom22", "tom", {"pan": 0.4}], "43": ["rk.tom18", "tom", {"pan": 0.3}], "45": ["rk.tom15", "tom", {"pan": 0.12}],
+        "47": ["rk.tom15", "tom", {"tune": 2.5, "pan": 0.05}], "48": ["rk.tom14", "tom", {"pan": -0.2}], "50": ["rk.tom14", "tom", {"tune": 3, "pan": -0.3}],
+        "42": ["rk.hat.tight", "hat", {"choke": "hat", "pan": -0.25}], "44": ["rk.hat.foot", "hat", {"choke": "hat", "pan": -0.25}],
+        "46": ["rk.hat.open", "hat", {"choke": "hat", "foot": true, "pan": -0.25}],
+        "49": ["rk.crash", "crash", {"pan": -0.35}], "57": ["rk.crash2", "crash", {"pan": 0.35}], "52": ["rk.china", "crash", {"pan": 0.45}], "55": ["rk.stack", "crash", {"pan": -0.15}],
+        "51": ["rk.ride", "ride", {"pan": 0.3}], "53": ["rk.ride.bell", "ride", {"pan": 0.3}], "59": ["rk.ride.edge", "ride", {"pan": 0.3}]
+      }
+    }
+  ]
+}
