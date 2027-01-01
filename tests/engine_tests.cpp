@@ -32,7 +32,10 @@ struct Player {
     float* out[2] = {l, r};
     engine->process(out, 2, 480, e, e ? 1 : 0, sk::HostTransport{});
     double sum = 0;
-    for (int i = 0; i < 480; ++i) sum += l[i] * l[i] + r[i] * r[i];
+    for (int i = 0; i < 480; ++i) {
+      const double a = l[i], b = r[i];
+      sum += a * a + b * b;
+    }
     mono.assign(l, l + 480);
     return 10 * std::log10(sum / 960 + 1e-12);
   }
@@ -92,7 +95,12 @@ int main() {
       // (Humanise moves the pitch a little, so compare shapes: a repeat correlates almost perfectly.)
       if (!before.empty()) {
         double ab = 0, aa = 0, bb = 0;
-        for (std::size_t k = 0; k < 480; ++k) ab += now[k] * before[k], aa += now[k] * now[k], bb += before[k] * before[k];
+        for (std::size_t k = 0; k < 480; ++k) {
+          const double a = now[k], b = before[k];
+          ab += a * b;
+          aa += a * a;
+          bb += b * b;
+        }
         repeats = repeats || ab / std::sqrt(aa * bb + 1e-20) > 0.998;
       }
       before = now;
