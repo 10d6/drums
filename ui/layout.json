@@ -1,12 +1,307 @@
 {
-  "theme": { "accent": "#2457d6" },
-  "sections": [
-    { "title": "Oscillator", "controls": [ { "param": "osc.wave" } ] },
-    { "title": "Filter", "controls": [ { "param": "filter.cutoff", "size": "large" }, { "param": "filter.reso" } ] },
-    { "kit": "env1", "title": "Amp envelope" },
-    { "kit": "lfo1" },
-    { "kit": "modMatrix", "wide": true },
-    { "kit": "voices" }
-  ],
-  "keyboard": true
+ "theme": {
+  "accent": "#b5452c"
+ },
+ "sections": [
+  {
+   "title": "Pads",
+   "wide": true,
+   "reset": false,
+   "info": "Click or tap to play: nearer the bottom of a pad is harder. The number is the MIDI note that plays it.",
+   "controls": [
+    {
+     "type": "pads"
+    }
+   ]
+  },
+  {
+   "title": "Feel",
+   "controls": [
+    {
+     "param": "vel.curve",
+     "info": "To the right, soft playing sounds harder. To the left, it takes more force."
+    },
+    {
+     "param": "human",
+     "info": "Small differences in force and pitch from hit to hit."
+    },
+    {
+     "param": "hat.foot",
+     "info": "How far the pedal is down. It picks how open the hi-hat on key A#1 (note 46) is, and closes one that's ringing. CC 4 moves it."
+    }
+   ]
+  },
+  {
+   "tabs": [
+    {
+     "title": "Kit",
+     "sections": [
+      {
+       "title": "Kick",
+       "controls": [
+        {
+         "param": "kick.level",
+         "label": "Level"
+        },
+        {
+         "param": "kick.pan",
+         "label": "Pan"
+        },
+        {
+         "param": "kick.tune",
+         "label": "Tune"
+        },
+        {
+         "param": "kick.decay",
+         "label": "Decay"
+        }
+       ]
+      },
+      {
+       "title": "Snare",
+       "controls": [
+        {
+         "param": "snare.level",
+         "label": "Level"
+        },
+        {
+         "param": "snare.pan",
+         "label": "Pan"
+        },
+        {
+         "param": "snare.tune",
+         "label": "Tune"
+        },
+        {
+         "param": "snare.decay",
+         "label": "Decay"
+        }
+       ]
+      },
+      {
+       "title": "Side-stick",
+       "controls": [
+        {
+         "param": "side.level",
+         "label": "Level"
+        },
+        {
+         "param": "side.pan",
+         "label": "Pan"
+        },
+        {
+         "param": "side.tune",
+         "label": "Tune"
+        },
+        {
+         "param": "side.decay",
+         "label": "Decay"
+        }
+       ]
+      },
+      {
+       "title": "Toms",
+       "controls": [
+        {
+         "param": "tom.level",
+         "label": "Level"
+        },
+        {
+         "param": "tom.pan",
+         "label": "Pan"
+        },
+        {
+         "param": "tom.tune",
+         "label": "Tune"
+        },
+        {
+         "param": "tom.decay",
+         "label": "Decay"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Cymbals",
+     "sections": [
+      {
+       "title": "Hi-hat",
+       "controls": [
+        {
+         "param": "hat.level",
+         "label": "Level"
+        },
+        {
+         "param": "hat.pan",
+         "label": "Pan"
+        },
+        {
+         "param": "hat.tune",
+         "label": "Tune"
+        },
+        {
+         "param": "hat.decay",
+         "label": "Decay"
+        }
+       ]
+      },
+      {
+       "title": "Ride",
+       "controls": [
+        {
+         "param": "ride.level",
+         "label": "Level"
+        },
+        {
+         "param": "ride.pan",
+         "label": "Pan"
+        },
+        {
+         "param": "ride.tune",
+         "label": "Tune"
+        },
+        {
+         "param": "ride.decay",
+         "label": "Decay"
+        }
+       ]
+      },
+      {
+       "title": "Crashes",
+       "controls": [
+        {
+         "param": "crash.level",
+         "label": "Level"
+        },
+        {
+         "param": "crash.pan",
+         "label": "Pan"
+        },
+        {
+         "param": "crash.tune",
+         "label": "Tune"
+        },
+        {
+         "param": "crash.decay",
+         "label": "Decay"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Percussion",
+     "sections": [
+      {
+       "title": "Congas & bongos",
+       "controls": [
+        {
+         "param": "hand.level",
+         "label": "Level"
+        },
+        {
+         "param": "hand.pan",
+         "label": "Pan"
+        },
+        {
+         "param": "hand.tune",
+         "label": "Tune"
+        },
+        {
+         "param": "hand.decay",
+         "label": "Decay"
+        }
+       ]
+      },
+      {
+       "title": "Timbales",
+       "controls": [
+        {
+         "param": "timbale.level",
+         "label": "Level"
+        },
+        {
+         "param": "timbale.pan",
+         "label": "Pan"
+        },
+        {
+         "param": "timbale.tune",
+         "label": "Tune"
+        },
+        {
+         "param": "timbale.decay",
+         "label": "Decay"
+        }
+       ]
+      },
+      {
+       "title": "Bells & blocks",
+       "controls": [
+        {
+         "param": "bell.level",
+         "label": "Level"
+        },
+        {
+         "param": "bell.pan",
+         "label": "Pan"
+        },
+        {
+         "param": "bell.tune",
+         "label": "Tune"
+        },
+        {
+         "param": "bell.decay",
+         "label": "Decay"
+        }
+       ]
+      },
+      {
+       "title": "Shakers",
+       "controls": [
+        {
+         "param": "shaker.level",
+         "label": "Level"
+        },
+        {
+         "param": "shaker.pan",
+         "label": "Pan"
+        },
+        {
+         "param": "shaker.tune",
+         "label": "Tune"
+        },
+        {
+         "param": "shaker.decay",
+         "label": "Decay"
+        }
+       ]
+      },
+      {
+       "title": "Claps & others",
+       "controls": [
+        {
+         "param": "other.level",
+         "label": "Level"
+        },
+        {
+         "param": "other.pan",
+         "label": "Pan"
+        },
+        {
+         "param": "other.tune",
+         "label": "Tune"
+        },
+        {
+         "param": "other.decay",
+         "label": "Decay"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "keyboard": true
 }

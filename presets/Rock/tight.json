@@ -1,0 +1,15 @@
+{
+  "synthkit": 1,
+  "synth": "drums",
+  "patchVersion": 1,
+  "name": "Tight Rock",
+  "category": "Rock",
+  "params": {
+    "kick.decay": 62,
+    "snare.decay": 58,
+    "tom.decay": 55,
+    "crash.decay": 80,
+    "ride.decay": 80,
+    "hat.level": 1
+  }
+}

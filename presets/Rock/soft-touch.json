@@ -1,0 +1,13 @@
+{
+  "synthkit": 1,
+  "synth": "drums",
+  "patchVersion": 1,
+  "name": "Soft Touch",
+  "category": "Rock",
+  "params": {
+    "vel.curve": -35,
+    "human": 45,
+    "crash.level": -3,
+    "snare.level": -1
+  }
+}

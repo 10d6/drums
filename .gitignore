@@ -4,3 +4,5 @@
 /node_modules/
 *.wav
 .DS_Store
+.pack-cache/
+samples/drums.pack

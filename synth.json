@@ -7,14 +7,25 @@
   "vendorCode": "Tend",
   "patchVersion": 1,
   "features": {
-    "voices": 16,
-    "voiceModes": ["poly", "mono", "legato"],
-    "standardEnvelopes": 1,
-    "standardLfos": 1,
-    "modSlots": 4,
+    "voices": 48,
+    "voiceModes": [
+      "poly"
+    ],
+    "standardEnvelopes": 0,
+    "ampEnv": false,
+    "standardLfos": 0,
+    "modSlots": 0,
     "tempoInPatch": true,
     "multi": true,
+    "tuning": false,
+    "scale": "none",
+    "transpose": false,
+    "interval": false,
     "counter": false,
-    "echo": false
-  }
+    "echo": false,
+    "sustainPedal": false
+  },
+  "categories": [
+    "Rock"
+  ]
 }

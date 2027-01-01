@@ -24,15 +24,24 @@ from CI at milestones.
    (or look at) the renders when the change is audible.
 6. Escape hatches and custom state (API.md §4, §5a) are the way to do unusual
    things. A feature moves into the kit when a second synth needs it. The
-   kit's key settings are features in `synth.json` (API.md §2): this synth
-   starts with transpose, scale and interval on and counter and echo off.
-   Decide before the first release; turning one off afterwards breaks saved
-   projects.
+   kit's key settings (transpose, scale, interval, counter, echo) are all off,
+   as are the kit's envelopes, tuning and sustain pedal: drums are struck.
+   Turning one on later is safe; off again after a release isn't.
 7. **Porting a browser sketch?** Use the Web Audio blocks (`sk::wa`, API.md
    §8a), which match the browser's nodes sample for sample, and compare the
    port's renders with the sketch's. Input from the page that isn't a
    parameter is a message (§9b); a look of the synth's own is `ui/page.js`
    (§9a), with `ui/style.css` for styling either page.
+
+8. **Samples are CC0 only.** `tools/pack/build.py` refuses any other licence.
+   Every source is pinned to a commit; `samples/SOURCES.json` lists each file.
+9. **Groups** (`src/Pack.h`, `samples/kits.json`) are parameter IDs: add to the
+   end, never rename or reorder.
+
+The design, sample research and build order are in the owner's plan doc ("Drum
+synth on synthkit: implementation plan"). Done: the pack, the rock kit. Next:
+jazz (sticks, brushes), Latin and world kits, then effects, grooves and multis.
+The whole pack should stay near 50 MB (rock and percussion: 29).
 
 ## Fresh workspace
 
@@ -41,6 +50,7 @@ same script CI uses):
 
 ```
 git submodule update --init
+pip install numpy soundfile && python3 tools/pack/build.py   # samples/drums.pack: a few minutes
 synthkit/tools/ci/deps.sh native && synthkit/tools/ci/deps.sh web && synthkit/tools/ci/deps.sh plugin
 ```
 
@@ -54,14 +64,15 @@ npx playwright install --with-deps chromium`. synthkit's CLAUDE.md has more
 ```
 cmake -S . -B build -G Ninja && cmake --build build
 ./build/drums_render --check . --out build/renders
-./build/drums_render tests/chord.json --out x.wav
+./build/drums_tests
+./build/drums_render tests/groove.json --out x.wav
 ./build/drums_render --params
-python3 synthkit/tools/stress.py build/drums_render 300   # random playing: every note must stop (API.md §10; effects' mix at 0)
+python3 synthkit/tools/stress.py build/drums_render 300 --keys 35-81 --tail 7   # random playing: every note must stop (API.md §10; effects' mix at 0)
 
 # browser page (API.md §11)
 cmake -S . -B build-web -G Ninja -DCMAKE_TOOLCHAIN_FILE=synthkit/cmake/wasm32-wasi.cmake && cmake --build build-web
-node synthkit/web/test/browser-test.cjs build-web/web/drums.html build-web/test tests/chord.json
-node synthkit/web/test/bench-web.cjs build-web/web/drums.html tests/chord.json   # browser speed
+node synthkit/web/test/browser-test.cjs build-web/web/drums.html build-web/test tests/groove.json
+node synthkit/web/test/bench-web.cjs build-web/web/drums.html tests/groove.json   # browser speed
 
 # plugins (API.md §12)
 cmake -S . -B build-plugin -G Ninja -DSYNTHKIT_PLUGIN=ON -DSYNTHKIT_WEB_UI_DIR=$PWD/build-web/web && cmake --build build-plugin

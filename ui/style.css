@@ -1,0 +1,8 @@
+.pads { display: grid; gap: 10px; width: 100%; }
+.pads-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; }
+.pad { display: flex; flex-direction: column; justify-content: space-between; min-height: 54px; padding: 7px 9px; text-align: left; font: inherit; font-size: 12.5px; line-height: 1.2; color: var(--ink); background: var(--field); border: 1px solid var(--edge); border-radius: 7px; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.pad small { color: var(--ink-soft); font-size: 11px; }
+.pad:hover { border-color: var(--accent); }
+.pad:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.pad.is-hit { background: var(--accent); border-color: var(--accent); color: #fff; }
+.pad.is-hit small { color: inherit; }

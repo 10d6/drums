@@ -1,0 +1,17 @@
+{
+  "synthkit": 1,
+  "synth": "drums",
+  "patchVersion": 1,
+  "name": "Bright and Small",
+  "category": "Rock",
+  "params": {
+    "kick.tune": 3,
+    "kick.decay": 55,
+    "snare.tune": 3,
+    "snare.decay": 55,
+    "tom.tune": 3,
+    "tom.decay": 55,
+    "crash.tune": 2,
+    "crash.level": -2
+  }
+}
