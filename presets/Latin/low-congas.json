@@ -1,0 +1,13 @@
+{
+  "synthkit": 1,
+  "synth": "drums",
+  "patchVersion": 1,
+  "name": "Deep Congas",
+  "category": "Latin",
+  "params": {
+    "kit": 3,
+    "hand.tune": -3,
+    "kick.tune": -2,
+    "timbale.tune": -2
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "synthkit": 1,
+  "synth": "drums",
+  "patchVersion": 1,
+  "name": "Slow Ritual",
+  "category": "World",
+  "params": {
+    "kit": 4,
+    "frame.tune": -4,
+    "hand.tune": -3,
+    "crash.tune": -3,
+    "frame.level": 3
+  }
+}

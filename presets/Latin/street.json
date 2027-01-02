@@ -1,0 +1,16 @@
+{
+  "synthkit": 1,
+  "synth": "drums",
+  "patchVersion": 1,
+  "name": "Street Corner",
+  "category": "Latin",
+  "params": {
+    "kit": 3,
+    "kick.level": 2,
+    "snare.level": 2,
+    "hand.decay": 65,
+    "kick.decay": 60,
+    "crash.level": -4,
+    "human": 45
+  }
+}

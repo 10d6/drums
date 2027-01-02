@@ -1,0 +1,10 @@
+{
+  "synthkit": 1,
+  "synth": "drums",
+  "patchVersion": 1,
+  "name": "Hands and Frames",
+  "category": "World",
+  "params": {
+    "kit": 4
+  }
+}

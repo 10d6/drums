@@ -69,6 +69,12 @@ def spread(items, n):
 
 def choose(name, art, files):
     """[(layer, {mic: file})] for an articulation, softest layer first."""
+    if "takes" in art:                                             # named one by one: a list of files for each layer
+        out = [(layer, {"": art["dir"] + "/" + f}) for layer, fs in enumerate(art["takes"]) for f in fs]
+        for _, h in out:
+            if h[""] not in files:
+                sys.exit("%s: no %s" % (name, h[""]))
+        return out
     mics = art.get("mics", {"": 1})
     found = {}
     for mic in mics:
@@ -230,7 +236,7 @@ def main():
         for i in range(layers - 2, -1, -1):
             loud[i] = min(loud[i], loud[i + 1] - 3)                # playing harder is always heard
             loud[i] = max(loud[i], loud[i + 1] - arts[n].get("step", 99))
-        art_rows.append(struct.pack("<24sIIII", n.encode(), len(sample_rows), len(rs), layers, 1 if "loop" in arts[n] else 0))
+        art_rows.append(struct.pack("<24sIIII", n.encode(), len(sample_rows), len(rs), layers, (1 if "loop" in arts[n] else 0) | (2 if arts[n].get("wide") else 0)))
         for r in rs:
             # Hits of one layer are kept within 0.75 dB of its level.
             off = max(-0.75, min(0.75, r["loud"] - loud[r["layer"]])) - (r["loud"] - loud[r["layer"]])
@@ -257,7 +263,7 @@ def main():
                                CHOKES.index(o.get("choke", "")) | (128 if o.get("foot") else 0), o.get("gain", 0), o.get("tune", 0), o.get("pan", 0))
         kit_rows.append(row)
     tables = b"".join(art_rows + sample_rows + kit_rows)
-    head = struct.pack("<4sIIIIIII", b"DRPK", 2, len(art_rows), len(sample_rows), len(kit_rows), 32 + len(tables), 0, 0)
+    head = struct.pack("<4sIIIIIII", b"DRPK", 3, len(art_rows), len(sample_rows), len(kit_rows), 32 + len(tables), 0, 0)
     assert (32 + len(tables)) % 8 == 0
     pack = head + tables + bytes(data)
     digest = hashlib.sha256(pack).hexdigest()

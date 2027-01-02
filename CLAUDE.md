@@ -34,16 +34,18 @@ from CI at milestones.
    (§9a), with `ui/style.css` for styling either page.
 
 8. **Samples are CC0 only.** `tools/pack/build.py` refuses any other licence.
-   Every source is pinned to a commit; `samples/SOURCES.json` lists each file.
+   Each library must carry the CC0 text itself (the owner dropped a tabla set whose
+   licence was only second-hand). Every source is pinned to a commit; `samples/SOURCES.json` lists each file.
 9. **Groups** (`src/Pack.h`, `samples/kits.json`) are parameter IDs: add to the
    end, never rename or reorder. So are kits: the `kit` choices in `src/Synth.cpp`,
    `KITS` in `ui/custom.js` and `kits.json` share one order.
 
 The design, sample research and build order are in the owner's plan doc ("Drum
-synth on synthkit: implementation plan"). Done: the pack, rock, jazz with
-sticks and with brushes. Next: world (and more Latin) kits, then effects,
-grooves and multis. The pack is 51 MB; the owner's target was about 50, so what
-comes next should be small.
+synth on synthkit: implementation plan"). Done: the pack and all five kits
+(rock, jazz, brushes, Latin, world). Next: effects (EQ, compressor, room), then
+grooves and multis, then release 0.1. The pack is 56 MB, over the owner's target
+of about 50: don't add to it without asking. Wanted, if CC0 recordings turn up:
+tabla, surdo, hand-played djembe, pandeiro, bata, udu, taiko.
 
 ## Fresh workspace
 
@@ -69,7 +71,7 @@ cmake -S . -B build -G Ninja && cmake --build build
 ./build/drums_tests
 ./build/drums_render tests/groove.json --out x.wav
 ./build/drums_render --params
-python3 synthkit/tools/stress.py build/drums_render 300 --keys 35-81 --tail 7   # random playing: every note must stop (API.md §10; effects' mix at 0)
+python3 synthkit/tools/stress.py build/drums_render 300 --keys 21-81 --tail 10   # random playing: every note must stop (API.md §10; effects' mix at 0)
 
 # browser page (API.md §11)
 cmake -S . -B build-web -G Ninja -DCMAKE_TOOLCHAIN_FILE=synthkit/cmake/wasm32-wasi.cmake && cmake --build build-web

@@ -1,0 +1,10 @@
+{
+  "synthkit": 1,
+  "synth": "drums",
+  "patchVersion": 1,
+  "name": "Congas and Bongos",
+  "category": "Latin",
+  "params": {
+    "kit": 3
+  }
+}
