@@ -9,7 +9,6 @@
     "frame.tune": -4,
     "hand.tune": -3,
     "crash.tune": -3,
-    "frame.level": 3,
-    "tabla.tune": -2
+    "frame.level": 3
   }
 }

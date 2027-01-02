@@ -70,7 +70,7 @@ jobs:
       - name: The pack, the decoder, takes and grabs (tests/engine_tests.cpp)
         run: ./build/drums_tests
       - name: Random playing (every note stops)
-        run: for kit in 0 1 2 3 4; do python3 synthkit/tools/stress.py build/${SYNTH}_render 100 kit=$kit --keys 21-95 --tail 10 || exit 1; done
+        run: for kit in 0 1 2 3 4; do python3 synthkit/tools/stress.py build/${SYNTH}_render 100 kit=$kit --keys 21-81 --tail 10 || exit 1; done
       - name: Upload renders
         if: always()
         uses: actions/upload-artifact@v6

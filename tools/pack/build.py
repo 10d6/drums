@@ -53,9 +53,8 @@ def open_source(name, src):
         git("clone", "-q", "--filter=blob:none", "--no-checkout", src["repo"], ".", cwd=d)
     files = git("ls-tree", "-r", "-z", "--name-only", src["commit"], cwd=d).decode().split("\0")
     text = git("show", "%s:%s" % (src["commit"], src["licenceFile"]), cwd=d).decode("utf-8", "replace")
-    says = src.get("licenceSays", "CC0 1.0 Universal")
-    if says not in " ".join(text.split()):
-        sys.exit("%s: %s doesn't say \"%s\"" % (name, src["licenceFile"], says))
+    if "CC0 1.0 Universal" not in text:
+        sys.exit("%s: %s isn't the CC0 text" % (name, src["licenceFile"]))
     return d, [f for f in files if f.lower().endswith((".wav", ".flac"))]
 
 
@@ -271,7 +270,7 @@ def main():
     print("drums.pack: %d hits, %.1f MB, %s" % (len(sample_rows), len(pack) / 1e6, digest[:16]))
 
     hash_file = os.path.join(ROOT, "samples", "drums.pack.sha256")
-    listing = {n: {**{k: s[k] for k in ("title", "by", "licence", "note", "repo") if k in s}, "commit": git("rev-parse", s["commit"], cwd=sources[n][0]).decode().strip(),
+    listing = {n: {**{k: s[k] for k in ("title", "by", "licence", "repo")}, "commit": git("rev-parse", s["commit"], cwd=sources[n][0]).decode().strip(),
                    "files": wanted[n]} for n, s in spec["sources"].items()}
     listing = json.dumps(listing, indent=1, ensure_ascii=False) + "\n"
     list_file = os.path.join(ROOT, "samples", "SOURCES.json")

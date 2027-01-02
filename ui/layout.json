@@ -265,27 +265,6 @@
        ]
       },
       {
-       "title": "Tabla",
-       "controls": [
-        {
-         "param": "tabla.level",
-         "label": "Level"
-        },
-        {
-         "param": "tabla.pan",
-         "label": "Pan"
-        },
-        {
-         "param": "tabla.tune",
-         "label": "Tune"
-        },
-        {
-         "param": "tabla.decay",
-         "label": "Decay"
-        }
-       ]
-      },
-      {
        "title": "Timbales",
        "controls": [
         {

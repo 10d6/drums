@@ -16,18 +16,12 @@
       "title": "Versilian Community Sample Library", "by": "Versilian Studios and contributors", "licence": "CC0-1.0", "licenceFile": "LICENSE",
       "repo": "https://github.com/sgossner/VCSL", "commit": "7f9e4b5"
     },
-    "sonicpi": {
-      "title": "Sonic Pi's samples", "by": "dio_333 on Freesound (tabla)", "licence": "CC0-1.0", "licenceFile": "etc/samples/README.md",
-      "licenceSays": "placed in the public domain via the Creative Commons 0 License",
-      "note": "The Freesound pages are gone; the licence is as Sonic Pi's readme records it.",
-      "repo": "https://github.com/sonic-pi-net/sonic-pi", "commit": "d607d89"
-    },
     "freepats": {
       "title": "FreePats World Percussion", "by": "FreePats and Xavimart", "licence": "CC0-1.0", "licenceFile": "LICENSE.txt",
       "repo": "https://github.com/freepats/world-percussion", "commit": "e54eb29"
     }
   },
-  "groups": ["kick", "snare", "side", "tom", "hat", "ride", "crash", "hand", "timbale", "bell", "shaker", "other", "roll", "frame", "tabla"],
+  "groups": ["kick", "snare", "side", "tom", "hat", "ride", "crash", "hand", "timbale", "bell", "shaker", "other", "roll", "frame"],
   "articulations": {
     "rk.kick":      { "from": "rusty", "dir": "Samples/kick_24/kick/{mic}", "mics": {"kick": 1, "oh": 0.8, "sn": 0.25}, "layers": 6, "rr": 4, "peak": -4 },
     "rk.kick.open": { "from": "rusty", "dir": "Samples/kick_24_nodamp/kick/{mic}", "mics": {"kick": 1, "oh": 0.8, "sn": 0.25}, "layers": 4, "rr": 2, "peak": -4 },
@@ -124,20 +118,6 @@
     "gong": {"from": "vcsl", "dir": "Idiophones/Struck Idiophones/Gong 1", "takes": [["gong_p.wav"], ["gong_mf.wav"], ["gong_f.wav"], ["gong_fff.wav"]], "peak": -13, "step": 9, "tail": 6},
     "sleighbells": {"from": "vcsl", "dir": "Idiophones/Struck Idiophones/Sleigh Bells", "takes": [["Sleighbells_Hit_rr1_Mid.wav", "Sleighbells_Hit_rr2_Mid.wav"]], "peak": -12, "step": 9, "wide": true},
     "djembe.brush": {"from": "swirly", "dir": "Samples/djembe", "match": "djembe_vl(?P<v>\\d+)_rr(?P<r>\\d+)", "layers": 4, "rr": 2, "peak": -9, "step": 8},
-    "tabla.ghe": {"from": "sonicpi", "dir": "etc/samples", "takes": [["tabla_ghe2.flac", "tabla_ghe3.flac", "tabla_ghe7.flac"]], "peak": -5, "step": 9, "tail": 2, "wide": true},
-    "tabla.ghe.short": {"from": "sonicpi", "dir": "etc/samples", "takes": [["tabla_ghe4.flac", "tabla_ghe8.flac"]], "peak": -4, "step": 9, "tail": 2, "wide": true},
-    "tabla.ghe.low": {"from": "sonicpi", "dir": "etc/samples", "takes": [["tabla_ghe5.flac", "tabla_ghe6.flac"]], "peak": -5, "step": 9, "tail": 2, "wide": true},
-    "tabla.ke": {"from": "sonicpi", "dir": "etc/samples", "takes": [["tabla_ke1.flac", "tabla_ke2.flac", "tabla_ke3.flac"]], "peak": -6, "step": 9, "tail": 2, "wide": true},
-    "tabla.na": {"from": "sonicpi", "dir": "etc/samples", "takes": [["tabla_na.flac"]], "peak": -11, "step": 9, "tail": 2, "wide": true},
-    "tabla.na.open": {"from": "sonicpi", "dir": "etc/samples", "takes": [["tabla_na_o.flac"]], "peak": -11, "step": 9, "tail": 2, "wide": true},
-    "tabla.na.soft": {"from": "sonicpi", "dir": "etc/samples", "takes": [["tabla_na_s.flac"]], "peak": -9, "step": 9, "tail": 2, "wide": true},
-    "tabla.tun": {"from": "sonicpi", "dir": "etc/samples", "takes": [["tabla_tun1.flac", "tabla_tun2.flac", "tabla_tun3.flac"]], "peak": -11, "step": 9, "tail": 2, "wide": true},
-    "tabla.tas": {"from": "sonicpi", "dir": "etc/samples", "takes": [["tabla_tas1.flac", "tabla_tas2.flac", "tabla_tas3.flac"]], "peak": -6, "step": 9, "tail": 2, "wide": true},
-    "tabla.te": {"from": "sonicpi", "dir": "etc/samples", "takes": [["tabla_te1.flac", "tabla_te2.flac"]], "peak": -6, "step": 9, "tail": 2, "wide": true},
-    "tabla.te.m": {"from": "sonicpi", "dir": "etc/samples", "takes": [["tabla_te_m.flac"]], "peak": -5, "step": 9, "tail": 2, "wide": true},
-    "tabla.te.ne": {"from": "sonicpi", "dir": "etc/samples", "takes": [["tabla_te_ne.flac"]], "peak": -6, "step": 9, "tail": 2, "wide": true},
-    "tabla.re": {"from": "sonicpi", "dir": "etc/samples", "takes": [["tabla_re.flac"]], "peak": -6, "step": 9, "tail": 2, "wide": true},
-    "tabla.dhec": {"from": "sonicpi", "dir": "etc/samples", "takes": [["tabla_dhec.flac"]], "peak": -6, "step": 9, "tail": 2, "wide": true},
 
     "bongo.hi":     { "from": "virtuosity", "dir": "Samples/perc/oh/bongoh", "layers": 3, "rr": 4, "peak": -8 },
     "bongo.lo":     { "from": "virtuosity", "dir": "Samples/perc/oh/bongol", "layers": 3, "rr": 4, "peak": -8 },
@@ -336,21 +316,7 @@
         "53": ["handbell.1", "bell", {"pan": -0.3}],
         "55": ["br.splash", "crash", {"pan": -0.15}],
         "57": ["gong", "crash", {"tune": -5}],
-        "59": ["handbell.2", "bell", {"pan": -0.3}],
-        "82": ["tabla.ghe", "tabla", {"pan": 0.15}],
-        "83": ["tabla.ghe.short", "tabla", {"pan": 0.15}],
-        "84": ["tabla.ghe.low", "tabla", {"pan": 0.15}],
-        "85": ["tabla.ke", "tabla", {"pan": 0.15}],
-        "86": ["tabla.na", "tabla", {"pan": -0.1}],
-        "87": ["tabla.na.open", "tabla", {"pan": -0.1}],
-        "88": ["tabla.na.soft", "tabla", {"pan": -0.1}],
-        "89": ["tabla.tun", "tabla", {"pan": -0.1}],
-        "90": ["tabla.tas", "tabla", {"pan": -0.1}],
-        "91": ["tabla.te", "tabla", {"pan": -0.1}],
-        "92": ["tabla.te.m", "tabla", {"pan": -0.1}],
-        "93": ["tabla.te.ne", "tabla", {"pan": -0.1}],
-        "94": ["tabla.re", "tabla", {"pan": -0.1}],
-        "95": ["tabla.dhec", "tabla", {"pan": -0.1}]
+        "59": ["handbell.2", "bell", {"pan": -0.3}]
       }
     }
   ]

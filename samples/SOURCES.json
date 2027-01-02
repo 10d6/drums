@@ -1638,41 +1638,6 @@
    "Membranophones/Struck Membranophones/Frame Drum/HDrumS_Hit_v3_rr2_Sum.wav"
   ]
  },
- "sonicpi": {
-  "title": "Sonic Pi's samples",
-  "by": "dio_333 on Freesound (tabla)",
-  "licence": "CC0-1.0",
-  "note": "The Freesound pages are gone; the licence is as Sonic Pi's readme records it.",
-  "repo": "https://github.com/sonic-pi-net/sonic-pi",
-  "commit": "d607d89e2664157e551b060260b4a7de09218e37",
-  "files": [
-   "etc/samples/tabla_dhec.flac",
-   "etc/samples/tabla_ghe2.flac",
-   "etc/samples/tabla_ghe3.flac",
-   "etc/samples/tabla_ghe4.flac",
-   "etc/samples/tabla_ghe5.flac",
-   "etc/samples/tabla_ghe6.flac",
-   "etc/samples/tabla_ghe7.flac",
-   "etc/samples/tabla_ghe8.flac",
-   "etc/samples/tabla_ke1.flac",
-   "etc/samples/tabla_ke2.flac",
-   "etc/samples/tabla_ke3.flac",
-   "etc/samples/tabla_na.flac",
-   "etc/samples/tabla_na_o.flac",
-   "etc/samples/tabla_na_s.flac",
-   "etc/samples/tabla_re.flac",
-   "etc/samples/tabla_tas1.flac",
-   "etc/samples/tabla_tas2.flac",
-   "etc/samples/tabla_tas3.flac",
-   "etc/samples/tabla_te1.flac",
-   "etc/samples/tabla_te2.flac",
-   "etc/samples/tabla_te_m.flac",
-   "etc/samples/tabla_te_ne.flac",
-   "etc/samples/tabla_tun1.flac",
-   "etc/samples/tabla_tun2.flac",
-   "etc/samples/tabla_tun3.flac"
-  ]
- },
  "freepats": {
   "title": "FreePats World Percussion",
   "by": "FreePats and Xavimart",

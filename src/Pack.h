@@ -18,7 +18,7 @@
 
 namespace drums {
 
-enum Group { Kick, Snare, Side, Tom, Hat, Ride, Crash, Hand, Timbale, Bell, Shaker, Other, Roll, Frame, Tabla, kGroups };
+enum Group { Kick, Snare, Side, Tom, Hat, Ride, Crash, Hand, Timbale, Bell, Shaker, Other, Roll, Frame, kGroups };
 
 template <typename T>
 T readAs(const unsigned char* p) {

@@ -26,7 +26,6 @@ strokes, on the notes electronic kits send.
   toms, so an ordinary drum pattern plays on them: in Latin, 36 cajon, 38 conga,
   40 quinto, 43 tumba, 42 / 44 shaker; in World, 36 / 38 / 40 darbuka doum, tak
   and pa, 35 and 48 frame drums, 42 castanets.
-- **Tabla** (World): 14 strokes, from 82 to 95.
 - **Brushes** follow General MIDI 2's brush kit: 38 tap, 39 slap, 40 stir.
 - **Held sounds:** the jazz roll (25), the brush stir (40) and flutter (25) last
   as long as the key is down. How hard you play sets how strong they are.
@@ -53,11 +52,9 @@ which file it must be. After changing `kits.json` (takes, layers, levels, pans,
 keys) run it with `--accept`. CI builds it once and keeps it.
 
 Every recording is CC0: free for any use, with no credit required. Thanks all
-the same to **Karoryfer Samples** (Big Rusty Drums, Swirly Drums), **Versilian Studios**
-(Virtuosity
-Drums, the Versilian Community Sample Library), **FreePats with Xavimart** (World
-Percussion) and **dio_333** (the tabla, by way of Sonic Pi, whose readme records
-its licence: the original pages are gone).
+the same to **Karoryfer Samples** (Big Rusty Drums, Swirly Drums), **Versilian
+Studios** (Virtuosity Drums, the Versilian Community Sample Library) and
+**FreePats with Xavimart** (World Percussion).
 `samples/SOURCES.json` lists each file. The QOA encoder in `third_party/qoa` is
 Dominic Szablewski's, MIT licence.
 

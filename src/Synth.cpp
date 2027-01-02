@@ -21,7 +21,7 @@ struct GroupInfo { const char* id; const char* name; };
 constexpr GroupInfo kGroupInfo[kGroups] = {
     {"kick", "Kick"}, {"snare", "Snare"}, {"side", "Side-stick"}, {"tom", "Toms"}, {"hat", "Hi-hat"}, {"ride", "Ride"},
     {"crash", "Crashes"}, {"hand", "Hand drums"}, {"timbale", "Timbales"}, {"bell", "Bells & blocks"}, {"shaker", "Shakers"}, {"other", "Other"}, {"roll", "Rolls & stirs"},
-    {"frame", "Frame & log drums"}, {"tabla", "Tabla"}};
+    {"frame", "Frame & log drums"}};
 constexpr float kRollIn = 0.02f, kRollOut = 0.18f;   // seconds: a held sound's start, and its fall when let go
 
 constexpr float kFootClosed = 0.9f;   // the hi-hat pedal: an open hat ends past here
