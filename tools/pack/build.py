@@ -53,8 +53,9 @@ def open_source(name, src):
         git("clone", "-q", "--filter=blob:none", "--no-checkout", src["repo"], ".", cwd=d)
     files = git("ls-tree", "-r", "-z", "--name-only", src["commit"], cwd=d).decode().split("\0")
     text = git("show", "%s:%s" % (src["commit"], src["licenceFile"]), cwd=d).decode("utf-8", "replace")
-    if "CC0 1.0 Universal" not in text:
-        sys.exit("%s: %s isn't the CC0 text" % (name, src["licenceFile"]))
+    says = src.get("licenceSays", "CC0 1.0 Universal")
+    if says not in " ".join(text.split()):
+        sys.exit("%s: %s doesn't say \"%s\"" % (name, src["licenceFile"], says))
     return d, [f for f in files if f.lower().endswith((".wav", ".flac"))]
 
 
@@ -69,6 +70,12 @@ def spread(items, n):
 
 def choose(name, art, files):
     """[(layer, {mic: file})] for an articulation, softest layer first."""
+    if "takes" in art:                                             # named one by one: a list of files for each layer
+        out = [(layer, {"": art["dir"] + "/" + f}) for layer, fs in enumerate(art["takes"]) for f in fs]
+        for _, h in out:
+            if h[""] not in files:
+                sys.exit("%s: no %s" % (name, h[""]))
+        return out
     mics = art.get("mics", {"": 1})
     found = {}
     for mic in mics:
@@ -230,7 +237,7 @@ def main():
         for i in range(layers - 2, -1, -1):
             loud[i] = min(loud[i], loud[i + 1] - 3)                # playing harder is always heard
             loud[i] = max(loud[i], loud[i + 1] - arts[n].get("step", 99))
-        art_rows.append(struct.pack("<24sIIII", n.encode(), len(sample_rows), len(rs), layers, 1 if "loop" in arts[n] else 0))
+        art_rows.append(struct.pack("<24sIIII", n.encode(), len(sample_rows), len(rs), layers, (1 if "loop" in arts[n] else 0) | (2 if arts[n].get("wide") else 0)))
         for r in rs:
             # Hits of one layer are kept within 0.75 dB of its level.
             off = max(-0.75, min(0.75, r["loud"] - loud[r["layer"]])) - (r["loud"] - loud[r["layer"]])
@@ -257,14 +264,14 @@ def main():
                                CHOKES.index(o.get("choke", "")) | (128 if o.get("foot") else 0), o.get("gain", 0), o.get("tune", 0), o.get("pan", 0))
         kit_rows.append(row)
     tables = b"".join(art_rows + sample_rows + kit_rows)
-    head = struct.pack("<4sIIIIIII", b"DRPK", 2, len(art_rows), len(sample_rows), len(kit_rows), 32 + len(tables), 0, 0)
+    head = struct.pack("<4sIIIIIII", b"DRPK", 3, len(art_rows), len(sample_rows), len(kit_rows), 32 + len(tables), 0, 0)
     assert (32 + len(tables)) % 8 == 0
     pack = head + tables + bytes(data)
     digest = hashlib.sha256(pack).hexdigest()
     print("drums.pack: %d hits, %.1f MB, %s" % (len(sample_rows), len(pack) / 1e6, digest[:16]))
 
     hash_file = os.path.join(ROOT, "samples", "drums.pack.sha256")
-    listing = {n: {**{k: s[k] for k in ("title", "by", "licence", "repo")}, "commit": git("rev-parse", s["commit"], cwd=sources[n][0]).decode().strip(),
+    listing = {n: {**{k: s[k] for k in ("title", "by", "licence", "note", "repo") if k in s}, "commit": git("rev-parse", s["commit"], cwd=sources[n][0]).decode().strip(),
                    "files": wanted[n]} for n, s in spec["sources"].items()}
     listing = json.dumps(listing, indent=1, ensure_ascii=False) + "\n"
     list_file = os.path.join(ROOT, "samples", "SOURCES.json")

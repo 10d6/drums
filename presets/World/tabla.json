@@ -1,0 +1,14 @@
+{
+  "synthkit": 1,
+  "synth": "drums",
+  "patchVersion": 1,
+  "name": "Tabla Forward",
+  "category": "World",
+  "params": {
+    "kit": 4,
+    "tabla.level": 3,
+    "hand.level": -3,
+    "frame.level": -3,
+    "human": 20
+  }
+}

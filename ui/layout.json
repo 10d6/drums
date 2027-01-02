@@ -10,8 +10,8 @@
     {
      "param": "kit",
      "label": "Kit",
-     "type": "segmented",
-     "info": "Which drums the keys and pads play. The percussion is the same in each."
+     "type": "menu",
+     "info": "Which drums the keys and pads play. Keys 60 to 81 are the same percussion in each."
     }
    ]
   },
@@ -223,7 +223,7 @@
      "title": "Percussion",
      "sections": [
       {
-       "title": "Congas & bongos",
+       "title": "Hand drums",
        "controls": [
         {
          "param": "hand.level",
@@ -239,6 +239,48 @@
         },
         {
          "param": "hand.decay",
+         "label": "Decay"
+        }
+       ]
+      },
+      {
+       "title": "Frame & log drums",
+       "controls": [
+        {
+         "param": "frame.level",
+         "label": "Level"
+        },
+        {
+         "param": "frame.pan",
+         "label": "Pan"
+        },
+        {
+         "param": "frame.tune",
+         "label": "Tune"
+        },
+        {
+         "param": "frame.decay",
+         "label": "Decay"
+        }
+       ]
+      },
+      {
+       "title": "Tabla",
+       "controls": [
+        {
+         "param": "tabla.level",
+         "label": "Level"
+        },
+        {
+         "param": "tabla.pan",
+         "label": "Pan"
+        },
+        {
+         "param": "tabla.tune",
+         "label": "Tune"
+        },
+        {
+         "param": "tabla.decay",
          "label": "Decay"
         }
        ]

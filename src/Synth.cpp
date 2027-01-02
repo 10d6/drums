@@ -20,7 +20,8 @@ namespace {
 struct GroupInfo { const char* id; const char* name; };
 constexpr GroupInfo kGroupInfo[kGroups] = {
     {"kick", "Kick"}, {"snare", "Snare"}, {"side", "Side-stick"}, {"tom", "Toms"}, {"hat", "Hi-hat"}, {"ride", "Ride"},
-    {"crash", "Crashes"}, {"hand", "Congas & bongos"}, {"timbale", "Timbales"}, {"bell", "Bells & blocks"}, {"shaker", "Shakers"}, {"other", "Other"}, {"roll", "Rolls & stirs"}};
+    {"crash", "Crashes"}, {"hand", "Hand drums"}, {"timbale", "Timbales"}, {"bell", "Bells & blocks"}, {"shaker", "Shakers"}, {"other", "Other"}, {"roll", "Rolls & stirs"},
+    {"frame", "Frame & log drums"}, {"tabla", "Tabla"}};
 constexpr float kRollIn = 0.02f, kRollOut = 0.18f;   // seconds: a held sound's start, and its fall when let go
 
 constexpr float kFootClosed = 0.9f;   // the hi-hat pedal: an open hat ends past here
@@ -59,6 +60,7 @@ struct DrumVoice : Voice {
   uint32_t pos = 0;
   int group = Other, note = 0;
   bool openHat = false, loops = false, letGo = false;
+  float dull = 1, held[2] = {};   // a soft hit on a drum recorded at one strength: a low-pass, 1 is none
   float rise = 1;             // a held sound fading in
   float gain = 0, tune = 0, pan = 0;
   float level = 1;            // the decay control's and a choke's fade
@@ -79,7 +81,7 @@ struct Drums : Synth {
 
   void defineParams(ParamBuilder& b) override {
     // In the pack's order (samples/kits.json). New kits go at the end.
-    kitParam = b.add("kit").name("Kit").choices({"Rock", "Jazz", "Brushes"}).def(0).group("Kit");
+    kitParam = b.add("kit").name("Kit").choices({"Rock", "Jazz", "Brushes", "Latin", "World"}).def(0).group("Kit");
     velCurve = b.add("vel.curve").name("Velocity Curve").range(-100, 100).def(0).unit("%").group("Feel");
     human = b.add("human").name("Humanise").range(0, 100).def(30).unit("%").group("Feel");
     foot = b.add("hat.foot").name("Hi-hat Pedal").range(0, 100).def(0).unit("%").smoothing(0).group("Feel").cc(4);
@@ -176,6 +178,15 @@ void DrumVoice::start(const NoteOn& n, const StartInfo&) {
   if (x > static_cast<float>(art.layers - 1)) target = loud.back() + std::min(slope, 3.f) * (x - static_cast<float>(art.layers - 1));
   if (x < 0) target = loud.front() + std::max(slope, 16.f) * x;   // the softest hits fade towards nothing
 
+  dull = 1;
+  if (art.wide) {
+    const float soft = 1 - place / static_cast<float>(art.layers);
+    target = loud.back() - 30 * soft;
+    const double cutoff = 1200 * std::exp2(4.0 * (1 - soft));
+    dull = static_cast<float>(1 - std::exp(-2 * dsp::kPi * std::min(cutoff, 20000.0) / sampleRate));
+    if (soft < 0.05f) dull = 1;
+  }
+
   // Any take of the layer but the one just played.
   const int a = art.layerStart[static_cast<std::size_t>(layer)], count = art.layerStart[static_cast<std::size_t>(layer) + 1] - a;
   int& before = synth.last[static_cast<std::size_t>(artIndex)];
@@ -199,6 +210,7 @@ void DrumVoice::start(const NoteOn& n, const StartInfo&) {
   loops = art.loops;
   letGo = false;
   rise = loops ? 0.f : 1.f;
+  held[0] = held[1] = 0;
   frac = 0;
   pos = 0;
   // A held sound starts somewhere new each time.
@@ -235,7 +247,12 @@ void DrumVoice::render(VoiceContext& ctx, Buffer& out) {
   sides(db.to, balance.to, left.to, right.to);
   for (int i = 0; i < out.frames && (loops || pos < sample->frames); ++i) {
     const float f = static_cast<float>(frac), g = level * rise;
-    out.add(i, read(0, f) * left.at(i) * g, read(1, f) * right.at(i) * g);
+    float l = read(0, f), r = read(1, f);
+    if (dull < 1) {
+      l = held[0] += dull * (l - held[0]);
+      r = held[1] += dull * (r - held[1]);
+    }
+    out.add(i, l * left.at(i) * g, r * right.at(i) * g);
     rise = std::min(1.f, rise + riseBy);
     level *= fade;
     for (frac += step; frac >= 1; frac -= 1) { pull(); if (!loops) ++pos; }

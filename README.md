@@ -1,7 +1,7 @@
 # Drums
 
-Recorded drum kits: rock, jazz with sticks, and jazz with brushes, each with a
-full set of Latin percussion. World drums are to come. Built on [synthkit](https://github.com/10d6/synthkit). It runs in the
+Recorded drum kits: rock, jazz with sticks, jazz with brushes, Latin hand
+percussion and world drums, each with a full set of percussion above. Built on [synthkit](https://github.com/10d6/synthkit). It runs in the
 browser and as a VST3 / AU plugin.
 
 ## Playing it
@@ -21,7 +21,12 @@ closed and open hi-hat, 51 ride, 49 crash, and Latin percussion from 60. The
 pads on the page name them all. Below those, 21, 22 and 26 are more hi-hat
 strokes, on the notes electronic kits send.
 
-- **Kits:** the *Kit* control (or a preset) picks Rock, Jazz or Brushes.
+- **Kits:** the *Kit* control (or a preset) picks Rock, Jazz, Brushes, Latin or World.
+- **Latin and World** put hand drums where a drum kit has its kick, snare and
+  toms, so an ordinary drum pattern plays on them: in Latin, 36 cajon, 38 conga,
+  40 quinto, 43 tumba, 42 / 44 shaker; in World, 36 / 38 / 40 darbuka doum, tak
+  and pa, 35 and 48 frame drums, 42 castanets.
+- **Tabla** (World): 14 strokes, from 82 to 95.
 - **Brushes** follow General MIDI 2's brush kit: 38 tap, 39 slap, 40 stir.
 - **Held sounds:** the jazz roll (25), the brush stir (40) and flutter (25) last
   as long as the key is down. How hard you play sets how strong they are.
@@ -49,7 +54,10 @@ keys) run it with `--accept`. CI builds it once and keeps it.
 
 Every recording is CC0: free for any use, with no credit required. Thanks all
 the same to **Karoryfer Samples** (Big Rusty Drums, Swirly Drums), **Versilian Studios**
-(Virtuosity Drums) and **FreePats with Xavimart** (World Percussion).
+(Virtuosity
+Drums, the Versilian Community Sample Library), **FreePats with Xavimart** (World
+Percussion) and **dio_333** (the tabla, by way of Sonic Pi, whose readme records
+its licence: the original pages are gone).
 `samples/SOURCES.json` lists each file. The QOA encoder in `third_party/qoa` is
 Dominic Szablewski's, MIT licence.
 

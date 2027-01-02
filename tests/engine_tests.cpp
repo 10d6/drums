@@ -53,7 +53,7 @@ int main() {
   bool all = true;
   for (const auto& kit : lib.kits)
     for (int n = 35; n <= 81; ++n) all = all && kit.keys[n].art >= 0;
-  check(all && lib.kits.size() == 3, "every General MIDI drum key, 35 to 81, has a sound in every kit");
+  check(all && lib.kits.size() == 5, "every General MIDI drum key, 35 to 81, has a sound in every kit");
 
   // A loop's places to start from: each plays what playing up to there would.
   bool places = true;
